@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request
 from flask_login import login_user, logout_user, login_required, current_user
 from db import db
-from models import Admin
+from models import UsuarioAdmin
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -17,7 +17,7 @@ def login():
         return jsonify({"ok": False, "error": "Debes enviar username y password"}), 400
 
     admin = db.session.execute(
-        db.select(Admin).filter_by(username=username, activo=True)
+        db.select(UsuarioAdmin).filter_by(nombre_usuario=username, estado="activo")
     ).scalar_one_or_none()
 
     if not admin or not admin.check_password(password):
@@ -29,8 +29,9 @@ def login():
         "ok": True,
         "mensaje": "Sesión iniciada",
         "admin": {
-            "id": admin.id,
-            "username": admin.username
+            "id": admin.id_usuario,
+            "username": admin.nombre_usuario,
+            "nombre": admin.nombre_completo
         }
     })
 
@@ -48,8 +49,9 @@ def me():
         return jsonify({
             "autenticado": True,
             "admin": {
-                "id": current_user.id,
-                "username": current_user.username
+                "id": current_user.id_usuario,
+                "username": current_user.nombre_usuario,
+                "nombre": current_user.nombre_completo
             }
         })
 

@@ -2,7 +2,7 @@ import click
 from flask import Flask
 from config import Config
 from db import db, login_manager
-from models import Admin
+from models import UsuarioAdmin
 from routes.public import public_bp
 from routes.auth import auth_bp
 from routes.admin import admin_bp
@@ -16,7 +16,7 @@ def create_app():
 
     @login_manager.user_loader
     def load_user(user_id):
-        return db.session.get(Admin, int(user_id))
+        return db.session.get(UsuarioAdmin, int(user_id))
 
     app.register_blueprint(public_bp)
     app.register_blueprint(auth_bp, url_prefix="/auth")
@@ -30,16 +30,20 @@ def create_app():
     @app.cli.command("crear-admin")
     @click.argument("username")
     @click.argument("password")
-    def crear_admin(username, password):
+    @click.argument("nombre_completo")
+    def crear_admin(username, password, nombre_completo):
         existente = db.session.execute(
-            db.select(Admin).filter_by(username=username)
+            db.select(UsuarioAdmin).filter_by(nombre_usuario=username)
         ).scalar_one_or_none()
 
         if existente:
             click.echo("Ese administrador ya existe.")
             return
 
-        admin = Admin(username=username)
+        admin = UsuarioAdmin(
+            nombre_usuario=username,
+            nombre_completo=nombre_completo,
+        )
         admin.set_password(password)
 
         db.session.add(admin)
