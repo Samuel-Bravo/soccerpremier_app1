@@ -14,152 +14,91 @@
 
         <div class="page-hero-badge">
             <span>Total visibles</span>
-            <strong>12</strong>
+            <strong>{{ equipos|length }}</strong>
         </div>
     </div>
 </section>
 
 <section class="container page-body">
     <section class="toolbar-simple">
-        <a href="#" class="toolbar-pill active">Todos</a>
-        <a href="#" class="toolbar-pill">Juvenil</a>
-        <a href="#" class="toolbar-pill">Libre</a>
-        <a href="#" class="toolbar-pill">Femenil</a>
+        <a href="{{url_for('public.pagina_equipos', filtro='Todos')}}" class="toolbar-pill {{ 'active' if filtro_actual == 'Todos' else '' }}">Todos</a>
+        <a href="{{url_for('public.pagina_equipos', filtro='Juvenil')}}" class="toolbar-pill {{ 'active' if filtro_actual == 'Juvenil' else '' }}">Juvenil</a>
+        <a href="{{url_for('public.pagina_equipos', filtro='Libre')}}" class="toolbar-pill {{ 'active' if filtro_actual == 'Libre' else '' }}">Libre</a>
+        <a href="{{url_for('public.pagina_equipos', filtro='Femenil')}}" class="toolbar-pill {{ 'active' if filtro_actual == 'Femenil' else '' }}">Femenil</a>
     </section>
 
+    {% if equipos %}
     <section class="cards-grid">
+        {% for e in equipos %}
         <article class="menu-card equipo-card">
             <div class="equipo-head">
-                <div class="equipo-avatar">TJ</div>
+                <div class="equipo-avatar">{{ e.nombre[:2].upper() }}</div>
                 <div>
-                    <h3>Tigres Juárez</h3>
-                    <p class="equipo-sub">Categoría Juvenil · Torneo Clausura Premier</p>
+                    <h3>{{ e.nombre }}</h3>
+                    <p class="equipo-sub">{{ e.representante }}</p>
                 </div>
             </div>
 
-            <p>
-                Equipo con participación constante en la liga, plantilla juvenil y buen rendimiento
-                en fase regular.
-            </p>
-
             <div class="equipo-meta">
-                <span>12 jugadores</span>
-                <span>Activo</span>
-                <span>Grupo A</span>
+                <span>{{ e.categoria }}</span>
             </div>
 
-            <a href="#" class="card-link">Ver equipo</a>
+            <button type="button" class="card-link" popovertarget="equipo_{{ e.id }}">Ver equipo</button>
         </article>
 
-        <article class="menu-card equipo-card">
-            <div class="equipo-head">
-                <div class="equipo-avatar">RP</div>
+        <dialog class="modal-overlay" id="equipo_{{ e.id }}" popover>
+            <section class="modal-header">
                 <div>
-                    <h3>Rayados Premier</h3>
-                    <p class="equipo-sub">Categoría Libre · Copa Verano 2026</p>
+                    <span class="section-kicker">Equipo</span>
+                    <h3>{{ e.nombre }}</h3>
                 </div>
-            </div>
+                <button popovertarget="equipo_{{ e.id }}" popovertargetaction="hide">✕</button>
+            </section>
 
-            <p>
-                Plantilla competitiva con registro vigente y participación en encuentros semanales.
-            </p>
-
-            <div class="equipo-meta">
-                <span>15 jugadores</span>
-                <span>Activo</span>
-                <span>Grupo B</span>
-            </div>
-
-            <a href="#" class="card-link">Ver equipo</a>
-        </article>
-
-        <article class="menu-card equipo-card">
-            <div class="equipo-head">
-                <div class="equipo-avatar">HL</div>
-                <div>
-                    <h3>Halcones Liga</h3>
-                    <p class="equipo-sub">Categoría Juvenil · Torneo Relámpago</p>
+            <section class="modal-body">
+                <div class="equipo-head">
+                    <div class="equipo-avatar">{{ e.nombre[:2].upper() }}</div>
+                    <div>
+                        <h3>{{ e.nombre }}</h3>
+                        <p class="equipo-sub">{{ e.representante }}</p>
+                    </div>
                 </div>
-            </div>
-
-            <p>
-                Equipo en formación con registros actualizados y próxima participación oficial.
-            </p>
-
-            <div class="equipo-meta">
-                <span>11 jugadores</span>
-                <span>Próximo</span>
-                <span>Nuevo ingreso</span>
-            </div>
-
-            <a href="#" class="card-link">Ver equipo</a>
-        </article>
-
-        <article class="menu-card equipo-card">
-            <div class="equipo-head">
-                <div class="equipo-avatar">PF</div>
-                <div>
-                    <h3>Panteras Femenil</h3>
-                    <p class="equipo-sub">Categoría Femenil · Copa Regional</p>
+                <div class="modal-info-grid">
+                    <div class="modal-info-item">
+                        <label>REPRESENTANTE</label>
+                        <span>{{ e.representante }}</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <label>TELÉFONO</label>
+                        <span>{{ e.telefono }}</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <label>CATEGORÍA</label>
+                        <span>{{ e.categoria }}</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <label>ESTADO</label>
+                        {% if e.activo %}
+                        <span class="status-badge status-active">Activo</span>
+                        {% else %}
+                        <span class="status-badge status-end">Inactivo</span>
+                        {% endif %}
+                    </div>
                 </div>
-            </div>
-
-            <p>
-                Equipo con historial competitivo y participación destacada en torneos anteriores.
-            </p>
-
-            <div class="equipo-meta">
-                <span>14 jugadoras</span>
-                <span>Activo</span>
-                <span>Grupo A</span>
-            </div>
-
-            <a href="#" class="card-link">Ver equipo</a>
-        </article>
-
-        <article class="menu-card equipo-card">
-            <div class="equipo-head">
-                <div class="equipo-avatar">LB</div>
-                <div>
-                    <h3>Lobos FC</h3>
-                    <p class="equipo-sub">Categoría Libre · Clausura Premier</p>
+                <hr class="modal-divider">
+                <div class="modal-meta">
+                    <p>TORNEOS PARTICIPANDO</p>
+                    {% for inscripcion in e.mis_torneos %}
+                        <span>{{ inscripcion.torneo.nombre }}</span>
+                    {% endfor %}
                 </div>
-            </div>
-
-            <p>
-                Equipo consolidado con base estable y resultados consistentes en jornadas previas.
-            </p>
-
-            <div class="equipo-meta">
-                <span>16 jugadores</span>
-                <span>Activo</span>
-                <span>Grupo C</span>
-            </div>
-
-            <a href="#" class="card-link">Ver equipo</a>
-        </article>
-
-        <article class="menu-card equipo-card">
-            <div class="equipo-head">
-                <div class="equipo-avatar">GL</div>
-                <div>
-                    <h3>Guerreros Liga</h3>
-                    <p class="equipo-sub">Categoría Libre · Copa Invierno</p>
-                </div>
-            </div>
-
-            <p>
-                Conjunto con participación previa, seguimiento estadístico y registros administrativos completos.
-            </p>
-
-            <div class="equipo-meta">
-                <span>13 jugadores</span>
-                <span>Finalizado</span>
-                <span>Histórico</span>
-            </div>
-
-            <a href="#" class="card-link">Ver equipo</a>
-        </article>
+            </section>
+        </dialog>
+        {% endfor %}
     </section>
+    {% else %}
+    <div style="text-align: center; padding: 48px 0; color: var(--muted);">
+        <p style="font-size: 1.1rem; font-weight: 700;">No hay equipos registrados aún.</p>
+    {% endif %}
 </section>
 {% endblock %}

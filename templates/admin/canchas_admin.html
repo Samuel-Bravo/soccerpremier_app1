@@ -1,0 +1,57 @@
+{% extends "admin/base_admin.html" %}
+
+{% block admin_title %}Gestión de Canchas{% endblock %}
+
+{% block content %}
+<section class="admin-table-card">
+    <div class="admin-table-head">
+        <div>
+            <span class="section-kicker">INFRAESTRUCTURA</span>
+            <h3 class="admin-panel-title">Canchas registradas</h3>
+        </div>
+        <!-- Botón para dar de alta una nueva cancha -->
+        <a href="{{ url_for('admin.crear_cancha') }}" class="admin-chip admin-chip-gold">+ Agregar cancha</a>
+    </div>
+
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Ubicación</th>
+                    <th>Tipo</th>
+                    <th>Disponibilidad</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+<tbody>
+                {% for cancha in canchas %}
+                <tr>
+                    <td>{{ cancha.id }}</td>
+                    <td>{{ cancha.nombre }}</td>
+                    <td>{{ cancha.ubicacion }}</td>
+                    <td>{{ cancha.tipo }}</td>
+                    <td>
+                        {% if cancha.disponibilidad == "Disponible" %}
+                            <span class="status-badge status-active">{{ cancha.disponibilidad }}</span>
+                        {% else %}
+                            <span class="status-badge status-end">{{ cancha.disponibilidad }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('admin.editar_cancha', id=cancha.id) }}" style="color: #0044cc; font-weight: bold; margin-right: 15px; text-decoration: none;">Editar</a>
+                        
+                        <a href="{{ url_for('admin.eliminar_cancha', id=cancha.id) }}" onclick="return confirm('¿Estás seguro de que quieres eliminar esta cancha?');" style="color: #cc0000; font-weight: bold; text-decoration: none;">Eliminar</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 20px;">No hay canchas registradas aún.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
